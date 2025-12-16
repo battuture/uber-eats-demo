@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Uber Eats – Paiement (Démo)</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; background:#f6f6f6; margin:0; padding:0; }
+  .card { max-width:420px; margin:40px auto; background:#fff; border-radius:12px; box-shadow:0 10px 25px rgba(0,0,0,.08); overflow:hidden; }
+  .header { background:#06C167; color:#fff; padding:16px 20px; font-weight:bold; }
+  .content { padding:20px; }
+  .row { display:flex; justify-content:space-between; margin:8px 0; }
+  .total { font-size:18px; font-weight:bold; }
+  button { width:100%; padding:14px; border:none; border-radius:10px; background:#000; color:#fff; font-size:16px; cursor:pointer; }
+  button:disabled { opacity:.6; }
+  .muted { color:#777; font-size:12px; }
+  .success { display:none; text-align:center; padding:30px; }
+  .success h2 { color:#06C167; }
+  .badge { background:#eee; padding:6px 10px; border-radius:999px; font-size:12px; display:inline-block; margin-bottom:10px; }
+</style>
+</head>
+<body>
+  <div class="card" id="checkout">
+    <div class="header">Uber Eats — Paiement</div>
+    <div class="content">
+      <div class="badge">DÉMO • AUCUN PAIEMENT RÉEL</div>
+      <p><strong>Commande</strong> UE-45821</p>
+      <p><strong>Restaurant</strong> Pasta Rosa 🍝</p>
+      <p><strong>Livraison</strong> 27 rue des Lumières, 33000 Bordeaux</p>
+      <hr/>
+      <div class="row"><span>Pâtes carbonara</span><span>7,90 €</span></div>
+      <div class="row"><span>Frais de service</span><span>0,92 €</span></div>
+      <div class="row"><span>Frais de livraison</span><span>0,50 €</span></div>
+      <hr/>
+      <div class="row total"><span>Total</span><span>9,32 €</span></div>
+      <p class="muted">Carte de test (démo)</p>
+      <button id="payBtn">Payer 9,32 €</button>
+      <p class="muted" style="margin-top:10px;">Simulation uniquement. Aucune donnée bancaire n’est collectée.</p>
+    </div>
+  </div>
+
+  <div class="card success" id="success">
+    <div class="content">
+      <h2>Paiement confirmé ✅</h2>
+      <p>Merci pour votre commande !</p>
+      <p>Votre livreur arrive dans <strong>25–35 minutes</strong> 🚴‍♂️</p>
+      <p class="muted">Reçu envoyé par e‑mail (démo)</p>
+    </div>
+  </div>
+
+<script>
+  document.getElementById('payBtn').addEventListener('click', function(){
+    this.disabled = true;
+    this.textContent = 'Traitement…';
+    setTimeout(function(){
+      document.getElementById('checkout').style.display = 'none';
+      document.getElementById('success').style.display = 'block';
+    }, 1200);
+  });
+</script>
+</body>
+</html>
